@@ -63,10 +63,14 @@ include __DIR__ . '/../components/head.php';
 <div class="hs-auth-wrap">
   <div class="hs-auth-card">
     <div class="text-center mb-3">
-      <a href="<?= e(url('index.php')) ?>"><img src="<?= e(asset('img/logo.svg')) ?>" alt="HireSwipe" height="38" class="mb-3"></a>
-      <span class="badge bg-warning text-dark rounded-pill px-3 py-1 mb-2">
-        <i class="bi bi-tools me-1"></i> Development Test OTP Feature
-      </span>
+      <a href="<?= e(url('index.php')) ?>" class="d-inline-block mb-3">
+        <img src="<?= e(asset('img/logo.svg')) ?>" alt="HireSwipe" height="36">
+      </a>
+      <div>
+        <span class="badge bg-warning text-dark rounded-pill px-3 py-1 mb-2">
+          <i class="bi bi-tools me-1"></i> Development Test OTP
+        </span>
+      </div>
       <h1 class="h4 fw-bold text-navy mb-1">Verify your phone number</h1>
       <p class="small text-muted mb-0">No paid SMS provider is used in Phase 1. Test OTPs are shown below for local verification.</p>
     </div>
@@ -79,9 +83,9 @@ include __DIR__ . '/../components/head.php';
     <?php endif; ?>
 
     <?php if ($step === 'verify' && $generatedOtp): ?>
-      <div class="alert alert-info rounded-4 border-0 bg-navy-soft text-navy text-center py-3 mb-3">
+      <div class="rounded-4 border bg-navy-soft text-navy text-center py-3 mb-3">
         <div class="small fw-semibold mb-1">Your Development Test OTP Code:</div>
-        <div class="display-6 fw-bold letter-spacing font-monospace"><?= e($generatedOtp) ?></div>
+        <div class="display-6 fw-bold font-monospace"><?= e($generatedOtp) ?></div>
         <div class="small text-muted mt-1">Expires in 10 minutes</div>
       </div>
 
@@ -113,7 +117,7 @@ include __DIR__ . '/../components/head.php';
       </form>
     <?php endif; ?>
 
-    <div class="text-center mt-4">
+    <div class="text-center mt-4 pt-3 border-top">
       <a href="<?= e($user ? post_login_redirect((int)$user['id']) : url('auth/login.php')) ?>" class="small text-muted">
         <i class="bi bi-arrow-left me-1"></i> Back
       </a>

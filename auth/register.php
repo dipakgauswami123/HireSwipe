@@ -50,10 +50,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $ins->execute([$email, $phone, $hash, $trialEnds]);
                 $userId = (int)$pdo->lastInsertId();
 
-                // Default notification settings
                 $pdo->prepare('INSERT INTO notification_settings (user_id) VALUES (?)')->execute([$userId]);
 
-                // 14-day free trial subscription
                 $pdo->prepare(
                     'INSERT INTO subscriptions (user_id, plan, price, currency, status, starts_at, ends_at)
                      VALUES (?, \'trial\', 0.00, ?, \'active\', NOW(), ?)'
@@ -83,13 +81,15 @@ include __DIR__ . '/../components/head.php';
 <div class="hs-auth-wrap">
   <div class="hs-auth-card">
     <div class="text-center mb-4">
-      <a href="<?= e(url('index.php')) ?>"><img src="<?= e(asset('img/logo.svg')) ?>" alt="HireSwipe" height="40" class="mb-3"></a>
+      <a href="<?= e(url('index.php')) ?>" class="d-inline-block mb-3">
+        <img src="<?= e(asset('img/logo.svg')) ?>" alt="HireSwipe" height="38">
+      </a>
       <h1 class="h4 fw-bold text-navy mb-1">Create your account</h1>
       <p class="small text-muted mb-0">Start your 14-day free trial &mdash; one account for both roles.</p>
     </div>
 
     <?php if (!empty($errors['general'])): ?>
-      <div class="alert alert-danger rounded-3 small py-2"><?= e($errors['general']) ?></div>
+      <div class="alert alert-danger rounded-3 small py-2 mb-3"><?= e($errors['general']) ?></div>
     <?php endif; ?>
 
     <form method="post" novalidate id="registerForm">
@@ -134,7 +134,7 @@ include __DIR__ . '/../components/head.php';
       </div>
     <?php endif; ?>
 
-    <p class="text-center small text-muted mt-4 mb-0">
+    <p class="text-center small text-muted mt-3 pt-3 border-top mb-0">
       Already have an account? <a href="<?= e(url('auth/login.php')) ?>" class="text-orange fw-bold">Sign in</a>
     </p>
   </div>
