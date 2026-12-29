@@ -86,12 +86,12 @@ include __DIR__ . '/../components/head.php';
 include __DIR__ . '/../components/nav.php';
 ?>
 <div class="mx-auto" style="max-width:760px;">
-  <div class="d-flex align-items-center justify-content-between mb-4">
+  <div class="hs-page-header">
     <div>
-      <h1 class="h4 fw-bold text-navy mb-0">Edit Job Details</h1>
-      <p class="small text-muted mb-0">Update your job posting below.</p>
+      <h1 class="hs-page-title">Edit Job Details</h1>
+      <p class="hs-page-subtitle">Update your job posting below.</p>
     </div>
-    <a href="<?= e(url('employer/search.php?tab=job')) ?>" class="btn btn-outline-navy btn-sm">
+    <a href="<?= e(url('employer/search.php?tab=job')) ?>" class="btn btn-outline-navy btn-sm px-3 py-2">
       <i class="bi bi-arrow-left me-1"></i> Back
     </a>
   </div>

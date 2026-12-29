@@ -57,12 +57,12 @@ include __DIR__ . '/../components/head.php';
 include __DIR__ . '/../components/nav.php';
 ?>
 <div class="container-fluid px-0">
-  <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+  <div class="hs-page-header">
     <div>
-      <h1 class="h4 fw-bold text-navy mb-0">Search &amp; Manage</h1>
-      <p class="small text-muted mb-0">Find candidates, manage posted jobs, track invitations, and review applicants.</p>
+      <h1 class="hs-page-title">Search &amp; Manage</h1>
+      <p class="hs-page-subtitle">Find candidates, manage posted jobs, track invitations, and review applicants.</p>
     </div>
-    <a href="<?= e(url('employer/post-job.php')) ?>" class="btn btn-orange btn-sm px-3">
+    <a href="<?= e(url('employer/post-job.php')) ?>" class="btn btn-orange btn-sm px-3 py-2">
       <i class="bi bi-plus-lg me-1"></i> Post Job
     </a>
   </div>
@@ -77,10 +77,13 @@ include __DIR__ . '/../components/nav.php';
 
   <?php if ($tab === 'people'): ?>
     <!-- Search & Filter Bar (PDF H2, H8) -->
-    <div class="hs-card-flat p-3 mb-3">
+    <div class="hs-card p-3 mb-4">
       <div class="row g-2">
         <div class="col-md-4">
-          <input type="search" id="peopleQ" class="form-control" placeholder="Search candidates by name...">
+          <div class="input-group">
+            <span class="input-group-text bg-white border-end-0 text-muted"><i class="bi bi-search"></i></span>
+            <input type="search" id="peopleQ" class="form-control border-start-0" placeholder="Search candidates by name...">
+          </div>
         </div>
         <div class="col-md-3">
           <select id="peopleIndustry" class="form-select">

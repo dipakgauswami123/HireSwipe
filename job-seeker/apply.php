@@ -47,9 +47,11 @@ include __DIR__ . '/../components/head.php';
 include __DIR__ . '/../components/nav.php';
 ?>
 <div class="container-fluid px-0">
-  <div class="mb-3">
-    <h1 class="h4 fw-bold text-navy mb-0">Jobs &amp; Applications</h1>
-    <p class="small text-muted mb-0">Respond to invitations, track applications, or search for more opportunities.</p>
+  <div class="hs-page-header mb-3">
+    <div>
+      <h1 class="hs-page-title">Jobs &amp; Applications</h1>
+      <p class="hs-page-subtitle">Respond to invitations, track applications, or search for more opportunities.</p>
+    </div>
   </div>
 
   <!-- Category Buttons (PDF E1) -->
@@ -127,7 +129,7 @@ include __DIR__ . '/../components/nav.php';
 
   <?php else: ?>
     <!-- More Jobs For You — Debounced Keyword Search + Pagination (10 per page) -->
-    <div class="hs-card-flat p-3 mb-3">
+    <div class="hs-card p-3 mb-4">
       <div class="input-group">
         <span class="input-group-text bg-white border-end-0"><i class="bi bi-search text-muted"></i></span>
         <input type="search" id="jobSearchInput" class="form-control border-start-0" placeholder="Search jobs by title, company, location, or type...">
