@@ -1,6 +1,6 @@
 <?php
 /**
- * Shared Footer & Mobile Bottom Navigation
+ * Shared Footer & Floating Mobile Bottom Dock
  */
 $showAppShell = !empty($showAppShell);
 $activeNav = $activeNav ?? 'home';
@@ -8,25 +8,24 @@ $navRole = active_role();
 if ($showAppShell):
   if ($navRole === 'employer') {
       $bItems = [
-          ['key' => 'home',      'label' => 'Home',      'icon' => 'bi-house-door',   'url' => url('employer/home.php')],
-          ['key' => 'post',      'label' => 'Post Job',  'icon' => 'bi-plus-square',  'url' => url('employer/post-job.php')],
-          ['key' => 'interview', 'label' => 'Interview', 'icon' => 'bi-camera-video', 'url' => url('shared/interviews.php')],
-          ['key' => 'profile',   'label' => 'Profile',   'icon' => 'bi-person-circle','url' => url('shared/profile.php')],
+          ['key' => 'home',      'label' => 'Discover',  'icon' => 'bi-layers',       'url' => url('employer/home.php')],
+          ['key' => 'post',      'label' => 'Post Job',  'icon' => 'bi-plus-circle',  'url' => url('employer/post-job.php')],
+          ['key' => 'interview', 'label' => 'Schedule',  'icon' => 'bi-camera-video', 'url' => url('shared/interviews.php')],
+          ['key' => 'profile',   'label' => 'Account',   'icon' => 'bi-person-circle','url' => url('shared/profile.php')],
       ];
   } else {
       $bItems = [
-          ['key' => 'home',      'label' => 'Home',      'icon' => 'bi-house-door',   'url' => url('job-seeker/home.php')],
-          ['key' => 'apply',     'label' => 'Apply',     'icon' => 'bi-briefcase',    'url' => url('job-seeker/apply.php')],
-          ['key' => 'interview', 'label' => 'Interview', 'icon' => 'bi-camera-video', 'url' => url('shared/interviews.php')],
-          ['key' => 'profile',   'label' => 'Profile',   'icon' => 'bi-person-circle','url' => url('shared/profile.php')],
+          ['key' => 'home',      'label' => 'Discover',  'icon' => 'bi-layers',       'url' => url('job-seeker/home.php')],
+          ['key' => 'apply',     'label' => 'Jobs',      'icon' => 'bi-briefcase',    'url' => url('job-seeker/apply.php')],
+          ['key' => 'interview', 'label' => 'Schedule',  'icon' => 'bi-camera-video', 'url' => url('shared/interviews.php')],
+          ['key' => 'profile',   'label' => 'Account',   'icon' => 'bi-person-circle','url' => url('shared/profile.php')],
       ];
   }
 ?>
-    </main>
-  </div>
+  </main>
 </div>
 
-<!-- Mobile Bottom Navigation -->
+<!-- Floating Mobile Bottom Dock -->
 <nav class="hs-bottom-nav d-lg-none" aria-label="Primary navigation">
   <?php foreach ($bItems as $bi): ?>
     <a href="<?= e($bi['url']) ?>" class="hs-bottom-item <?= $activeNav === $bi['key'] ? 'active' : '' ?>">
