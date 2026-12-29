@@ -1,15 +1,20 @@
 <!-- Reusable Confirmation Modal -->
 <div class="modal fade" id="hsConfirmModal" tabindex="-1" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered">
-    <div class="modal-content rounded-4 border-0 shadow-lg">
-      <div class="modal-header border-0 pb-0">
-        <h5 class="modal-title fw-bold text-navy" id="hsConfirmTitle">Confirm Action</h5>
+    <div class="modal-content rounded-4 border-0 shadow-lg p-1">
+      <div class="modal-header border-0 pb-1">
+        <div class="d-flex align-items-center gap-2">
+          <span class="d-inline-flex align-items-center justify-content-center rounded-3 bg-danger-subtle text-danger" style="width:36px;height:36px;">
+            <i class="bi bi-exclamation-triangle-fill"></i>
+          </span>
+          <h5 class="modal-title fw-bold text-navy mb-0" id="hsConfirmTitle">Confirm Action</h5>
+        </div>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
-      <div class="modal-body text-secondary" id="hsConfirmBody">Are you sure?</div>
+      <div class="modal-body text-secondary pt-2" id="hsConfirmBody">Are you sure?</div>
       <div class="modal-footer border-0 pt-0">
-        <button type="button" class="btn btn-light rounded-3" data-bs-dismiss="modal">Cancel</button>
-        <button type="button" class="btn btn-danger rounded-3 fw-semibold" id="hsConfirmOk">Confirm</button>
+        <button type="button" class="btn btn-light rounded-3 px-3" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-danger rounded-3 fw-semibold px-3" id="hsConfirmOk">Confirm</button>
       </div>
     </div>
   </div>
@@ -20,7 +25,7 @@
   <div class="modal-dialog modal-dialog-centered">
     <div class="modal-content rounded-4 border-0 shadow-lg text-center p-4">
       <div class="mb-3">
-        <span class="d-inline-flex align-items-center justify-content-center rounded-circle bg-orange-soft text-orange" style="width:74px;height:74px;font-size:2rem;">
+        <span class="d-inline-flex align-items-center justify-content-center rounded-circle bg-orange-soft text-orange" style="width:76px;height:76px;font-size:2rem;box-shadow:0 8px 24px rgba(249,115,22,.18);">
           <i class="bi bi-stars"></i>
         </span>
       </div>

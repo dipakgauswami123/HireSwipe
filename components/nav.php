@@ -1,7 +1,7 @@
 <?php
 /**
- * Shared Navigation: Desktop Sidebar + Mobile Top Header + Mobile Bottom Bar
- * Expects: $activeNav ('home'|'apply'|'post'|'search'|'interview'|'profile')
+ * Shared Navigation: Desktop Sidebar + Mobile Top Header
+ * Expects: $activeNav ('home'|'apply'|'post'|'search'|'interview'|'profile'|'notifications'|'plans')
  */
 $navUser = current_user();
 $navRole = active_role();
@@ -41,9 +41,11 @@ $subInfo = $navUser ? get_user_subscription((int)$navUser['id']) : null;
 <div class="hs-app">
   <!-- Desktop Sidebar -->
   <aside class="hs-sidebar">
-    <a href="<?= e($homeUrl) ?>" class="d-flex align-items-center mb-3 px-2">
-      <img src="<?= e(asset('img/logo.svg')) ?>" alt="HireSwipe" height="36">
-    </a>
+    <div class="d-flex align-items-center justify-content-between mb-3 px-2">
+      <a href="<?= e($homeUrl) ?>" class="d-flex align-items-center">
+        <img src="<?= e(asset('img/logo.svg')) ?>" alt="HireSwipe" height="34">
+      </a>
+    </div>
 
     <div class="px-2 mb-3">
       <span class="hs-role-pill <?= e($navRole) ?>">
@@ -53,6 +55,7 @@ $subInfo = $navUser ? get_user_subscription((int)$navUser['id']) : null;
     </div>
 
     <nav class="flex-grow-1">
+      <div class="hs-nav-section-label">Workspace</div>
       <?php foreach ($items as $item): ?>
         <a href="<?= e($item['url']) ?>" class="hs-side-link <?= $activeNav === $item['key'] ? 'active' : '' ?>">
           <i class="bi <?= e($item['icon']) ?>"></i>
@@ -60,8 +63,7 @@ $subInfo = $navUser ? get_user_subscription((int)$navUser['id']) : null;
         </a>
       <?php endforeach; ?>
 
-      <hr class="my-3 text-muted">
-
+      <div class="hs-nav-section-label mt-3">Discover &amp; Alerts</div>
       <?php if ($navRole === 'employer'): ?>
         <a href="<?= e($searchUrl) ?>" class="hs-side-link <?= $activeNav === 'search' ? 'active' : '' ?>">
           <i class="bi bi-search"></i>
@@ -85,24 +87,23 @@ $subInfo = $navUser ? get_user_subscription((int)$navUser['id']) : null;
     </nav>
 
     <div class="pt-3 border-top">
-      <a href="<?= e(url('shared/switch-role.php')) ?>" class="hs-side-link py-2 text-orange">
+      <a href="<?= e(url('shared/switch-role.php')) ?>" class="hs-side-link py-2 text-orange mb-2">
         <i class="bi bi-arrow-left-right"></i>
         <span class="small"><?= e($switchLabel) ?></span>
       </a>
-      <div class="d-flex align-items-center gap-2 px-2 py-2 mt-1">
-        <img src="<?= e($navPic) ?>" alt="" class="<?= $navRole === 'employer' ? 'hs-logo' : 'hs-avatar' ?>" style="width:40px;height:40px;">
+      <div class="hs-sidebar-usercard d-flex align-items-center gap-2">
+        <img src="<?= e($navPic) ?>" alt="" class="<?= $navRole === 'employer' ? 'hs-logo' : 'hs-avatar' ?>" style="width:38px;height:38px;">
         <div class="min-w-0 flex-grow-1">
           <div class="fw-bold small text-navy text-truncate"><?= e($navName) ?></div>
-          <div class="text-muted text-truncate" style="font-size:.75rem;"><?= e($navUser['email'] ?? '') ?></div>
+          <div class="text-muted text-truncate" style="font-size:.73rem;"><?= e($navUser['email'] ?? '') ?></div>
         </div>
+        <form method="post" action="<?= e(url('auth/logout.php')) ?>" class="m-0">
+          <?= csrf_field() ?>
+          <button type="submit" class="btn btn-sm btn-light text-danger p-1 px-2" title="Sign out" aria-label="Sign out">
+            <i class="bi bi-box-arrow-right"></i>
+          </button>
+        </form>
       </div>
-      <form method="post" action="<?= e(url('auth/logout.php')) ?>" class="mt-1">
-        <?= csrf_field() ?>
-        <button type="submit" class="hs-side-link py-2 text-danger">
-          <i class="bi bi-box-arrow-right"></i>
-          <span class="small">Sign out</span>
-        </button>
-      </form>
     </div>
   </aside>
 
@@ -110,10 +111,13 @@ $subInfo = $navUser ? get_user_subscription((int)$navUser['id']) : null;
   <div class="hs-content-col flex-grow-1 min-w-0 d-flex flex-column">
     <!-- Mobile Top Header -->
     <header class="hs-mobile-header d-lg-none">
-      <a href="<?= e($homeUrl) ?>" class="d-flex align-items-center">
-        <img src="<?= e(asset('img/logo.svg')) ?>" alt="HireSwipe" height="30">
+      <a href="<?= e($homeUrl) ?>" class="d-flex align-items-center gap-2">
+        <img src="<?= e(asset('img/logo.svg')) ?>" alt="HireSwipe" height="28">
       </a>
       <div class="d-flex align-items-center gap-2">
+        <span class="hs-role-pill <?= e($navRole) ?> d-none d-sm-inline-flex">
+          <?= $navRole === 'employer' ? 'Employer' : 'Job Seeker' ?>
+        </span>
         <a href="<?= e($searchUrl) ?>" class="hs-icon-btn" title="Search" aria-label="Search">
           <i class="bi bi-search"></i>
         </a>
@@ -126,7 +130,7 @@ $subInfo = $navUser ? get_user_subscription((int)$navUser['id']) : null;
 
     <main class="hs-main">
       <?php if ($subInfo && $subInfo['is_expired'] && ($activeNav !== 'plans')): ?>
-        <div class="alert alert-warning border-0 shadow-sm rounded-4 d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+        <div class="alert alert-warning border-0 shadow-sm rounded-4 d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4">
           <div><i class="bi bi-exclamation-triangle-fill me-2"></i><?= e(__('msg_trial_expired')) ?></div>
           <a href="<?= e(url('shared/plans.php')) ?>" class="btn btn-sm btn-orange">Update Plan</a>
         </div>
