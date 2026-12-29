@@ -3,16 +3,38 @@
 A PHP and MySQL-based swipe-style recruitment platform connecting employers and job seekers. Instead of noisy job boards and overflowing CV piles, employers browse one candidate card at a time and job seekers browse one job card at a time — swiping **right to accept** or **left to decline**. When both sides show interest in the same job, or when a job seeker accepts an employer invitation, HireSwipe automatically creates an interview entry with a unique **Jitsi Meet** video-call link.
 
 **Project type:** PHP 8 + MySQL (Core PHP, no React/Node/Laravel)  
-**Local project URL (XAMPP):** `http://localhost/HireSwipe/`  
+**Local project URL (XAMPP):** `http://localhost/Hierswipe-main/` (or `http://localhost/HireSwipe/` if renamed)  
 **Deployment status:** Local development project (Phase 1); no public deployment URL is configured.
+
+---
+
+## Client Requirements Compliance (`HireSwipe_Client_Requirements.pdf`)
+
+Every **Must**, **Should**, and **Could** requirement in the Phase 1 Client Requirements Document is implemented and verified:
+
+| Section | Requirement Area | Status | Key Implementation Files |
+| --- | --- | --- | --- |
+| **6.1 (A1–A7)** | Account sign-up, sign-in, sign-out, role-based routing, inline validation, Dev Test OTP, Google OAuth hook (`A8` Facebook excluded per spec) | Complete | `auth/register.php`, `auth/login.php`, `auth/logout.php`, `auth/verify-phone.php`, `includes/auth.php`, `includes/validation.php` |
+| **6.2 (B1–B8)** | Role selection (`Looking for an Employee` / `Looking for Work`) & 8-step Employer Setup Wizard with Leaflet map pin & logo upload (≤ 1 MB) | Complete | `auth/role-select.php`, `setup/employer.php`, `components/map_picker.php` |
+| **6.3 (C1–C10)** | 12-step Job Seeker Setup Wizard (`experience < age`, 1–5 tickets + PDFs, multi-select industries, cropped square avatar ≤ 1 MB, PDF CV ≤ 5 MB, optional extras) | Complete | `setup/job-seeker.php`, `shared/edit-profile.php`, `includes/upload.php` |
+| **6.4 (D1–D8)** | Job Seeker Home — single job card at a time, Accept/Reject + drag-to-swipe + arrow keys, details modal, empty state | Complete | `job-seeker/home.php`, `assets/js/swipe.js`, `api/swipe.php` |
+| **6.5 (E1–E7)** | Job Seeker Apply tab — `Invited` (Accept/Decline with exact messages), `Applied`, `More jobs for you` (debounced search, 10/page) | Complete | `job-seeker/apply.php`, `api/apply.php`, `api/search-jobs.php` |
+| **6.6 (F1–F5)** | Employer Home — single candidate card at a time, Accept/Reject + drag-to-swipe, full profile & authorized CV download | Complete | `employer/home.php`, `employer/view-cv.php`, `api/swipe.php` |
+| **6.7 (G1–G8)** | Post Job (locked company name, thousand-separator salary preview, map pin), Edit Job Details, soft-delete with confirmation | Complete | `employer/post-job.php`, `employer/edit-job.php`, `api/delete-job.php` |
+| **6.8 (H1–H8)** | Employer Search & Manage — `People` (filters + job-picker invite), `Job`, `Invited`, `Applied` (`Show Interest` + CV download) | Complete | `employer/search.php`, `api/search-people.php`, `api/invite.php`, `api/show-interest.php` |
+| **6.9 (I1–I4)** | Interviews Schedule — auto-created on mutual interest or accepted invitation with unique Jitsi Meet URL | Complete | `shared/interviews.php`, `includes/helpers.php` (`ensure_interview()`) |
+| **6.10 (J1–J4)** | Role-scoped Notifications list + Notification Center with persistent per-user switches & master switch | Complete | `shared/notifications.php`, `shared/notification-settings.php`, `api/notifications.php` |
+| **6.11 (K1–K6)** | Profile menu — Edit Profile, Picture/Logo & CV replacement, Switch User (with missing-profile wizard redirect), Sign out | Complete | `shared/profile.php`, `shared/edit-profile.php`, `shared/switch-role.php` |
+| **6.12 (L1–L3)** | 14-day free trial + expiry banner, Monthly / Quarterly / Yearly plan selection stored with dates (no real payment in Phase 1) | Complete | `shared/plans.php` |
+| **9, 10, 11, 13, 15** | Reference lists (18 industries, 19 preferences, job/workplace/employment types), input rules, PHP 8 + PDO + CSRF + XSS security, responsive 360px+ UI, `database.sql`, Git history & all 13 Acceptance Checklist flows | Complete | `database.sql`, `includes/lang.php`, `assets/css/app.css`, `includes/csrf.php` |
 
 ---
 
 ## Screenshots and application areas
 
-The screenshots below provide a visual walkthrough of the public entry pages, the employer hiring workspace, the job seeker experience, shared interview/profile/plan features, and the mobile-responsive layout.
+The screenshots below provide a visual walkthrough of the redesigned **Modern Clean SaaS** UI across public entry pages, the employer hiring workspace, the job seeker experience, shared interview/profile/plan features, and the mobile-responsive layout.
 
-The application uses a clean navy-and-orange design system with a fixed desktop sidebar, a compact mobile top header, and a four-tab bottom navigation bar usable down to `360px` phone screens.
+The application uses a clean slate-navy and coral-orange design system with a fixed desktop sidebar, a translucent sticky mobile top header, and a four-tab bottom navigation bar usable down to `360px` phone screens.
 
 ### Screenshots
 
