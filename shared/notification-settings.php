@@ -43,16 +43,16 @@ include __DIR__ . '/../components/head.php';
 include __DIR__ . '/../components/nav.php';
 ?>
 <div class="container-fluid px-0" style="max-width:740px;">
-  <div class="d-flex align-items-center justify-content-between mb-4">
+  <div class="hs-page-header">
     <div>
-      <h1 class="h4 fw-bold text-navy mb-0">Notification Center</h1>
-      <p class="small text-muted mb-0">Changes save automatically and persist across sign-outs.</p>
+      <h1 class="hs-page-title">Notification Center</h1>
+      <p class="hs-page-subtitle">Changes save automatically and persist across sign-outs.</p>
     </div>
-    <a href="<?= e(url('shared/profile.php')) ?>" class="btn btn-outline-navy btn-sm"><i class="bi bi-arrow-left me-1"></i> Back</a>
+    <a href="<?= e(url('shared/profile.php')) ?>" class="btn btn-outline-navy btn-sm px-3 py-2"><i class="bi bi-arrow-left me-1"></i> Back</a>
   </div>
 
   <!-- Master Switch (PDF J4) -->
-  <div class="hs-card-flat p-4 mb-3 border-2" style="border-color:var(--hs-navy-soft)!important;">
+  <div class="hs-card p-4 mb-3">
     <div class="d-flex align-items-center justify-content-between gap-3">
       <div>
         <div class="fw-bold text-navy"><i class="bi bi-bell-fill text-orange me-2"></i>All Push Notifications</div>
@@ -66,7 +66,7 @@ include __DIR__ . '/../components/nav.php';
   </div>
 
   <!-- Role-specific switches -->
-  <div class="hs-card-flat p-4 mb-3" id="subSwitchesWrap">
+  <div class="hs-card p-4 mb-3" id="subSwitchesWrap">
     <h2 class="h6 fw-bold text-navy mb-3">
       <?= $role === 'employer' ? 'Employer Notifications' : 'Job Seeker Notifications' ?>
     </h2>

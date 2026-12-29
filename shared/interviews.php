@@ -46,9 +46,11 @@ include __DIR__ . '/../components/head.php';
 include __DIR__ . '/../components/nav.php';
 ?>
 <div class="container-fluid px-0" style="max-width:920px;">
-  <div class="mb-4">
-    <h1 class="h4 fw-bold text-navy mb-0">Schedule</h1>
-    <p class="small text-muted mb-0">Interviews created from mutual matches and accepted invitations. Join anytime via Jitsi Meet.</p>
+  <div class="hs-page-header">
+    <div>
+      <h1 class="hs-page-title">Schedule</h1>
+      <p class="hs-page-subtitle">Interviews created from mutual matches and accepted invitations. Join anytime via Jitsi Meet.</p>
+    </div>
   </div>
 
   <?php if (empty($interviews)): ?>
@@ -61,7 +63,7 @@ include __DIR__ . '/../components/nav.php';
   <?php else: ?>
     <div class="d-grid gap-3">
       <?php foreach ($interviews as $iv): ?>
-        <div class="hs-card-flat p-3 p-md-4 d-flex flex-wrap align-items-center justify-content-between gap-3">
+        <div class="hs-card p-3 p-md-4 d-flex flex-wrap align-items-center justify-content-between gap-3">
           <div class="d-flex align-items-center gap-3">
             <img src="<?= e(media_url($iv['other_pic'], $picType)) ?>"
                  class="<?= $picType === 'logo' ? 'hs-logo' : 'hs-avatar' ?>" alt="<?= e($iv['other_name']) ?>">

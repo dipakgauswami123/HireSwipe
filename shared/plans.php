@@ -39,12 +39,12 @@ include __DIR__ . '/../components/head.php';
 include __DIR__ . '/../components/nav.php';
 ?>
 <div class="container-fluid px-0" style="max-width:960px;">
-  <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4">
+  <div class="hs-page-header">
     <div>
-      <h1 class="h4 fw-bold text-navy mb-0">Subscription Plans</h1>
-      <p class="small text-muted mb-0">Phase 1 stores your selected plan and dates locally. <strong>No real payment is taken.</strong></p>
+      <h1 class="hs-page-title">Subscription Plans</h1>
+      <p class="hs-page-subtitle">Phase 1 stores your selected plan and dates locally. <strong>No real payment is taken.</strong></p>
     </div>
-    <a href="<?= e(url('shared/profile.php')) ?>" class="btn btn-outline-navy btn-sm"><i class="bi bi-arrow-left me-1"></i> Back</a>
+    <a href="<?= e(url('shared/profile.php')) ?>" class="btn btn-outline-navy btn-sm px-3 py-2"><i class="bi bi-arrow-left me-1"></i> Back</a>
   </div>
 
   <?php if ($sub['is_expired']): ?>
@@ -52,7 +52,7 @@ include __DIR__ . '/../components/nav.php';
       <i class="bi bi-exclamation-triangle-fill me-2"></i><?= e(__('msg_trial_expired')) ?>
     </div>
   <?php else: ?>
-    <div class="hs-card-flat p-3 px-4 mb-4 d-flex flex-wrap align-items-center justify-content-between gap-2 bg-navy-soft border-0">
+    <div class="hs-card p-3 px-4 mb-4 d-flex flex-wrap align-items-center justify-content-between gap-2 bg-navy-soft border-0">
       <div class="small text-navy">
         <i class="bi bi-check-circle-fill text-success me-2"></i>
         Current Plan: <strong class="text-capitalize"><?= e($sub['plan']) ?></strong>

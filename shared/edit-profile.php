@@ -192,12 +192,12 @@ include __DIR__ . '/../components/head.php';
 include __DIR__ . '/../components/nav.php';
 ?>
 <div class="mx-auto" style="max-width:780px;">
-  <div class="d-flex align-items-center justify-content-between mb-4">
+  <div class="hs-page-header">
     <div>
-      <h1 class="h4 fw-bold text-navy mb-0">Edit Profile</h1>
-      <p class="small text-muted mb-0">Keep your <?= $role === 'employer' ? 'company' : 'candidate' ?> information up to date.</p>
+      <h1 class="hs-page-title">Edit Profile</h1>
+      <p class="hs-page-subtitle">Keep your <?= $role === 'employer' ? 'company' : 'candidate' ?> information up to date.</p>
     </div>
-    <a href="<?= e(url('shared/profile.php')) ?>" class="btn btn-outline-navy btn-sm"><i class="bi bi-arrow-left me-1"></i> Back</a>
+    <a href="<?= e(url('shared/profile.php')) ?>" class="btn btn-outline-navy btn-sm px-3 py-2"><i class="bi bi-arrow-left me-1"></i> Back</a>
   </div>
 
   <?php if (!empty($errors)): ?>
@@ -207,7 +207,7 @@ include __DIR__ . '/../components/nav.php';
   <?php endif; ?>
 
   <!-- Picture / Logo Replacement (PDF K2) -->
-  <div class="hs-card-flat p-4 mb-4">
+  <div class="hs-card p-4 mb-4">
     <h2 class="h6 fw-bold text-navy mb-3"><?= $role === 'employer' ? 'Company Logo' : 'Profile Picture' ?></h2>
     <form method="post" enctype="multipart/form-data" class="d-flex flex-wrap align-items-center gap-3">
       <?= csrf_field() ?>
@@ -224,7 +224,7 @@ include __DIR__ . '/../components/nav.php';
 
   <?php if ($role === 'job_seeker'): ?>
     <!-- CV Replacement (PDF K4) -->
-    <div class="hs-card-flat p-4 mb-4">
+    <div class="hs-card p-4 mb-4">
       <h2 class="h6 fw-bold text-navy mb-3">Curriculum Vitae (CV)</h2>
       <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3 p-2 px-3 rounded-3 bg-light small">
         <span>

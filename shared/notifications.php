@@ -24,16 +24,16 @@ include __DIR__ . '/../components/head.php';
 include __DIR__ . '/../components/nav.php';
 ?>
 <div class="container-fluid px-0" style="max-width:780px;">
-  <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4">
+  <div class="hs-page-header">
     <div>
-      <h1 class="h4 fw-bold text-navy mb-0">Notifications</h1>
-      <p class="small text-muted mb-0">Activity updates for your <?= $role === 'employer' ? 'Employer' : 'Job Seeker' ?> profile.</p>
+      <h1 class="hs-page-title">Notifications</h1>
+      <p class="hs-page-subtitle">Activity updates for your <?= $role === 'employer' ? 'Employer' : 'Job Seeker' ?> profile.</p>
     </div>
     <div class="d-flex gap-2">
-      <button type="button" id="markAllReadBtn" class="btn btn-soft-navy btn-sm">
+      <button type="button" id="markAllReadBtn" class="btn btn-soft-navy btn-sm px-3 py-2">
         <i class="bi bi-check2-all me-1"></i> Mark all read
       </button>
-      <a href="<?= e(url('shared/notification-settings.php')) ?>" class="btn btn-outline-navy btn-sm">
+      <a href="<?= e(url('shared/notification-settings.php')) ?>" class="btn btn-outline-navy btn-sm px-3 py-2">
         <i class="bi bi-sliders me-1"></i> Settings
       </a>
     </div>
@@ -45,7 +45,7 @@ include __DIR__ . '/../components/nav.php';
       <h6 class="fw-bold text-navy mb-0">No data found</h6>
     </div>
   <?php else: ?>
-    <div class="hs-card-flat overflow-hidden" id="notifList">
+    <div class="hs-card overflow-hidden" id="notifList">
       <?php foreach ($items as $n): ?>
         <?php
           $icon = match($n['type']) {

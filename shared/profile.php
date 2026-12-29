@@ -50,10 +50,10 @@ include __DIR__ . '/../components/nav.php';
   </div>
 
   <!-- Profile Menu (PDF K1) -->
-  <div class="hs-card-flat overflow-hidden mb-4">
+  <div class="hs-card overflow-hidden mb-4">
     <a href="<?= e(url('shared/edit-profile.php')) ?>" class="d-flex align-items-center justify-content-between p-3 px-4 border-bottom hover-bg">
       <div class="d-flex align-items-center gap-3">
-        <span class="rounded-3 bg-navy-soft text-navy d-inline-flex align-items-center justify-content-center" style="width:42px;height:42px;"><i class="bi bi-pencil-square"></i></span>
+        <span class="rounded-3 badge-soft-indigo d-inline-flex align-items-center justify-content-center" style="width:42px;height:42px;"><i class="bi bi-pencil-square"></i></span>
         <div>
           <div class="fw-bold text-navy small">Edit Profile</div>
           <div class="text-muted" style="font-size:.8rem;">Update picture, basic details<?= $role === 'job_seeker' ? ', tickets & CV' : ' & company info' ?></div>
