@@ -31,23 +31,36 @@ $pageTitle = 'Profile';
 include __DIR__ . '/../components/head.php';
 include __DIR__ . '/../components/nav.php';
 ?>
-<div class="container-fluid px-0" style="max-width:680px;">
-  <!-- Profile Hero Card -->
-  <div class="hs-card p-4 text-center mb-4">
-    <img src="<?= e($picUrl) ?>" class="<?= $picClass ?> mb-3" alt="<?= e($displayName) ?>">
-    <h1 class="h4 fw-bold text-navy mb-1"><?= e($displayName) ?></h1>
-    <p class="small text-muted mb-2"><?= e($subtitle) ?></p>
-    <div class="d-flex justify-content-center flex-wrap gap-2">
-      <span class="hs-role-pill <?= e($role) ?>">
-        <i class="bi <?= $role === 'employer' ? 'bi-building' : 'bi-person-badge' ?>"></i>
-        <?= $role === 'employer' ? 'Employer Mode' : 'Job Seeker Mode' ?>
-      </span>
-      <span class="badge rounded-pill <?= $sub['is_expired'] ? 'badge-soft-danger' : 'badge-soft-success' ?> px-3 py-2">
-        <i class="bi bi-award me-1"></i>
-        <?= ucfirst(e($sub['plan'])) ?> Plan <?= $sub['is_expired'] ? '(Expired)' : "({$sub['days_left']}d left)" ?>
-      </span>
+<div class="container-fluid px-0">
+  <div class="hs-page-header">
+    <div>
+      <h1 class="hs-page-title">Account &amp; Settings</h1>
+      <p class="hs-page-subtitle">Manage your profile, notifications, subscription plan, and active role.</p>
     </div>
   </div>
+  <div class="row g-4 align-items-start">
+    <div class="col-lg-5">
+      <!-- Profile Hero Card -->
+      <div class="hs-bento-dark p-4 p-md-5 text-center">
+        <img src="<?= e($picUrl) ?>" class="<?= $picClass ?> mb-3" alt="<?= e($displayName) ?>">
+        <h2 class="h4 fw-bold mb-1"><?= e($displayName) ?></h2>
+        <p class="small opacity-75 mb-3"><?= e($subtitle) ?></p>
+        <div class="d-flex justify-content-center flex-wrap gap-2 mb-4">
+          <span class="badge rounded-pill bg-white bg-opacity-10 text-white px-3 py-2">
+            <i class="bi <?= $role === 'employer' ? 'bi-building' : 'bi-person-badge' ?> me-1"></i>
+            <?= $role === 'employer' ? 'Employer Mode' : 'Job Seeker Mode' ?>
+          </span>
+          <span class="badge rounded-pill <?= $sub['is_expired'] ? 'bg-danger' : 'bg-success' ?> px-3 py-2">
+            <i class="bi bi-award me-1"></i>
+            <?= ucfirst(e($sub['plan'])) ?> <?= $sub['is_expired'] ? '(Expired)' : "({$sub['days_left']}d left)" ?>
+          </span>
+        </div>
+        <a href="<?= e(url('shared/switch-role.php')) ?>" class="btn btn-light btn-sm w-100 py-2 fw-bold text-navy">
+          <i class="bi bi-arrow-left-right me-1"></i> <?= e($switchLabel) ?>
+        </a>
+      </div>
+    </div>
+    <div class="col-lg-7">
 
   <!-- Profile Menu (PDF K1) -->
   <div class="hs-card overflow-hidden mb-4">
@@ -121,6 +134,8 @@ include __DIR__ . '/../components/nav.php';
         <i class="bi bi-chevron-right text-muted"></i>
       </button>
     </form>
+  </div>
+    </div>
   </div>
 </div>
 <?php include __DIR__ . '/../components/footer.php'; ?>

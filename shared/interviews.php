@@ -45,7 +45,7 @@ $pageTitle = 'Interviews';
 include __DIR__ . '/../components/head.php';
 include __DIR__ . '/../components/nav.php';
 ?>
-<div class="container-fluid px-0" style="max-width:920px;">
+<div class="container-fluid px-0">
   <div class="hs-page-header">
     <div>
       <h1 class="hs-page-title">Schedule</h1>
@@ -61,32 +61,39 @@ include __DIR__ . '/../components/nav.php';
       <a href="<?= e($role === 'employer' ? url('employer/home.php') : url('job-seeker/home.php')) ?>" class="btn btn-orange btn-sm px-4">Start Swiping</a>
     </div>
   <?php else: ?>
-    <div class="d-grid gap-3">
+    <div class="row g-3">
       <?php foreach ($interviews as $iv): ?>
-        <div class="hs-card p-3 p-md-4 d-flex flex-wrap align-items-center justify-content-between gap-3">
-          <div class="d-flex align-items-center gap-3">
-            <img src="<?= e(media_url($iv['other_pic'], $picType)) ?>"
-                 class="<?= $picType === 'logo' ? 'hs-logo' : 'hs-avatar' ?>" alt="<?= e($iv['other_name']) ?>">
+        <div class="col-md-6">
+          <div class="hs-card p-4 h-100 d-flex flex-column justify-content-between gap-3">
             <div>
-              <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
-                <h2 class="h6 fw-bold text-navy mb-0"><?= e($iv['other_name']) ?></h2>
-                <span class="badge rounded-pill <?= $iv['source'] === 'match' ? 'badge-soft-orange' : 'badge-soft-navy' ?>">
-                  <?= $iv['source'] === 'match' ? 'Mutual Match' : 'Invitation Accepted' ?>
+              <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
+                <div class="d-flex align-items-center gap-3 min-w-0">
+                  <img src="<?= e(media_url($iv['other_pic'], $picType)) ?>"
+                       class="<?= $picType === 'logo' ? 'hs-logo' : 'hs-avatar' ?> flex-shrink-0" alt="<?= e($iv['other_name']) ?>">
+                  <div class="min-w-0">
+                    <h2 class="h6 fw-bold text-navy mb-0 text-truncate"><?= e($iv['other_name']) ?></h2>
+                    <div class="small fw-semibold text-secondary text-truncate"><?= e($iv['job_title']) ?></div>
+                  </div>
+                </div>
+                <span class="badge rounded-pill flex-shrink-0 <?= $iv['source'] === 'match' ? 'badge-soft-indigo' : 'badge-soft-success' ?>">
+                  <?= $iv['source'] === 'match' ? 'Mutual Match' : 'Invitation' ?>
                 </span>
               </div>
-              <div class="small fw-semibold text-secondary"><?= e($iv['job_title']) ?> &bull; <?= e($iv['workplace_type']) ?></div>
-              <div class="small text-muted mt-1">
-                <i class="bi bi-clock me-1"></i>
-                <?= !empty($iv['scheduled_at']) ? e(date('D, d M Y · g:i A', strtotime($iv['scheduled_at']))) : 'Flexible timing' ?>
+              <div class="hs-spec-grid mb-2">
+                <div class="hs-spec-tile">
+                  <div class="hs-spec-label">Workplace</div>
+                  <div class="hs-spec-val"><?= e($iv['workplace_type']) ?></div>
+                </div>
+                <div class="hs-spec-tile">
+                  <div class="hs-spec-label">Timing</div>
+                  <div class="hs-spec-val text-truncate"><?= !empty($iv['scheduled_at']) ? e(date('d M, g:i A', strtotime($iv['scheduled_at']))) : 'Flexible' ?></div>
+                </div>
               </div>
-              <div class="small text-muted font-monospace mt-1 text-truncate" style="max-width:340px;">
+              <div class="small text-muted font-monospace text-truncate">
                 <i class="bi bi-link-45deg"></i><?= e($iv['meeting_room']) ?>
               </div>
             </div>
-          </div>
-
-          <div class="d-flex flex-column flex-sm-row gap-2">
-            <a href="<?= e($iv['meeting_url']) ?>" target="_blank" rel="noopener noreferrer" class="btn btn-orange px-4">
+            <a href="<?= e($iv['meeting_url']) ?>" target="_blank" rel="noopener noreferrer" class="btn btn-orange w-100">
               <i class="bi bi-camera-video-fill me-2"></i>Join Interview
             </a>
           </div>
