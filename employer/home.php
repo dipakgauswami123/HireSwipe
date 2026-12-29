@@ -66,11 +66,13 @@ include __DIR__ . '/../components/head.php';
 include __DIR__ . '/../components/nav.php';
 ?>
 <div class="container-fluid px-0">
-  <!-- Header row with Search Shortcut & Notification Bell -->
-  <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4">
+  <div class="hs-page-header">
     <div>
-      <h1 class="h4 fw-bold text-navy mb-0">Discover Candidates</h1>
-      <p class="small text-muted mb-0">Swipe right to show interest, left to skip &bull; <span id="swipeCounter" class="fw-semibold text-orange"><?= count($candidates) ?> remaining</span></p>
+      <h1 class="hs-page-title">Discover Candidates</h1>
+      <p class="hs-page-subtitle d-flex align-items-center gap-2 flex-wrap">
+        <span>Swipe right to show interest, left to skip</span>
+        <span id="swipeCounter" class="badge badge-soft-orange rounded-pill px-2 py-1"><?= count($candidates) ?> remaining</span>
+      </p>
     </div>
     <div class="d-flex align-items-center gap-2">
       <a href="<?= e(url('employer/search.php')) ?>" class="btn btn-soft-navy btn-sm px-3 py-2 d-inline-flex align-items-center gap-2">
@@ -102,7 +104,7 @@ include __DIR__ . '/../components/nav.php';
 
     <div id="swipeHint" class="hs-swipe-hint <?= empty($candidates) ? 'd-none' : '' ?>">
       <span class="text-danger"><i class="bi bi-arrow-left me-1"></i>Left to Decline</span>
-      <span class="text-muted d-none d-sm-inline">Drag card or arrows</span>
+      <span class="text-muted d-none d-sm-inline">Drag card or arrow keys</span>
       <span class="text-success">Right to Accept<i class="bi bi-arrow-right ms-1"></i></span>
     </div>
 
@@ -141,11 +143,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function openDetails(c) {
     const ticketsHtml = c.tickets.length
-      ? c.tickets.map((t) => `<span class="badge badge-soft-navy rounded-pill me-1 mb-1">${esc(t)}</span>`).join('')
+      ? c.tickets.map((t) => `<span class="badge badge-soft-navy rounded-pill me-1 mb-1 px-2 py-1">${esc(t)}</span>`).join('')
       : '<span class="text-muted small">None listed</span>';
 
     document.getElementById('candidateDetailBody').innerHTML = `
-      <div class="d-flex align-items-center gap-3 mb-3">
+      <div class="d-flex align-items-center gap-3 mb-3 pb-3 border-bottom">
         <img src="${esc(c.avatar_url)}" class="hs-avatar hs-avatar-lg" alt="${esc(c.full_name)}">
         <div>
           <h4 class="fw-bold text-navy mb-0">${esc(c.full_name)}, ${c.age}</h4>
@@ -154,10 +156,10 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
       </div>
       <div class="row g-2 small mb-3">
-        <div class="col-6"><div class="p-2 rounded-3 bg-light"><div class="text-muted">Experience</div><div class="fw-bold text-navy">${c.experience_years} years</div></div></div>
-        <div class="col-6"><div class="p-2 rounded-3 bg-light"><div class="text-muted">Nationality</div><div class="fw-bold text-navy">${esc(c.nationality)}</div></div></div>
-        <div class="col-6"><div class="p-2 rounded-3 bg-light"><div class="text-muted">Work Type</div><div class="fw-bold text-navy">${esc(c.work_type)}</div></div></div>
-        <div class="col-6"><div class="p-2 rounded-3 bg-light"><div class="text-muted">Location</div><div class="fw-bold text-navy">${esc(c.address)}</div></div></div>
+        <div class="col-6"><div class="p-2 rounded-3 bg-light border"><div class="text-muted">Experience</div><div class="fw-bold text-navy">${c.experience_years} years</div></div></div>
+        <div class="col-6"><div class="p-2 rounded-3 bg-light border"><div class="text-muted">Nationality</div><div class="fw-bold text-navy">${esc(c.nationality)}</div></div></div>
+        <div class="col-6"><div class="p-2 rounded-3 bg-light border"><div class="text-muted">Work Type</div><div class="fw-bold text-navy">${esc(c.work_type)}</div></div></div>
+        <div class="col-6"><div class="p-2 rounded-3 bg-light border"><div class="text-muted">Location</div><div class="fw-bold text-navy">${esc(c.address)}</div></div></div>
       </div>
       <div class="mb-3"><div class="fw-bold small text-navy mb-1">Industries</div><div class="small text-secondary">${esc(c.industries)}</div></div>
       <div class="mb-3"><div class="fw-bold small text-navy mb-1">Tickets &amp; Licences</div><div>${ticketsHtml}</div></div>
@@ -176,7 +178,7 @@ document.addEventListener('DOMContentLoaded', () => {
       <div class="hs-swipe-stamp like">ACCEPT</div>
       <div class="hs-swipe-stamp nope">DECLINE</div>
       <div class="hs-swipe-hero text-center">
-        <img src="${esc(c.avatar_url)}" alt="${esc(c.full_name)}" class="hs-avatar hs-avatar-lg mb-2" style="border:3px solid #F26B21;">
+        <img src="${esc(c.avatar_url)}" alt="${esc(c.full_name)}" class="hs-avatar hs-avatar-lg mb-2" style="border:3px solid #F97316;">
         <h2 class="h4 fw-bold mb-0">${esc(c.full_name)}, ${c.age}</h2>
         <div class="small opacity-75 mt-1">${esc(c.qualification)}</div>
       </div>
@@ -186,10 +188,10 @@ document.addEventListener('DOMContentLoaded', () => {
           <span class="hs-swipe-chip"><i class="bi bi-award"></i> ${c.experience_years} yrs exp</span>
           <span class="hs-swipe-chip salary"><i class="bi bi-cash-stack"></i> ${esc(c.salary_fmt)}</span>
         </div>
-        <div class="small mb-2"><i class="bi bi-building text-orange me-2"></i><strong>Industry:</strong> ${esc(c.industries)}</div>
-        <div class="small mb-2"><i class="bi bi-geo-alt-fill text-navy me-2"></i>${esc(c.address)}</div>
+        <div class="small mb-2 text-secondary"><i class="bi bi-building text-orange me-2"></i><strong class="text-navy">Industry:</strong> ${esc(c.industries)}</div>
+        <div class="small mb-2 text-secondary"><i class="bi bi-geo-alt-fill text-navy me-2"></i>${esc(c.address)}</div>
         ${c.tickets.length ? `<div class="mt-2 pt-2 border-top"><div class="small text-muted mb-1">Tickets &amp; Licences</div>${c.tickets.slice(0,3).map(t => `<span class="badge badge-soft-navy rounded-pill me-1 mb-1">${esc(t)}</span>`).join('')}</div>` : ''}
-        <div class="mt-3 text-center">
+        <div class="mt-3 pt-2 border-top text-center">
           <button type="button" class="btn btn-sm btn-soft-navy rounded-pill px-3 btn-card-details">
             <i class="bi bi-file-earmark-person me-1"></i> View Full Profile &amp; CV
           </button>

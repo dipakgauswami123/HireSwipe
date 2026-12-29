@@ -56,10 +56,13 @@ include __DIR__ . '/../components/head.php';
 include __DIR__ . '/../components/nav.php';
 ?>
 <div class="container-fluid px-0">
-  <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4">
+  <div class="hs-page-header">
     <div>
-      <h1 class="h4 fw-bold text-navy mb-0">Find Your Next Job</h1>
-      <p class="small text-muted mb-0">Swipe right if interested, left to skip &bull; <span id="swipeCounter" class="fw-semibold text-orange"><?= count($jobs) ?> remaining</span></p>
+      <h1 class="hs-page-title">Find Your Next Job</h1>
+      <p class="hs-page-subtitle d-flex align-items-center gap-2 flex-wrap">
+        <span>Swipe right if interested, left to skip</span>
+        <span id="swipeCounter" class="badge badge-soft-orange rounded-pill px-2 py-1"><?= count($jobs) ?> remaining</span>
+      </p>
     </div>
     <div class="d-flex align-items-center gap-2">
       <a href="<?= e(url('job-seeker/apply.php?tab=more')) ?>" class="btn btn-soft-navy btn-sm px-3 py-2 d-inline-flex align-items-center gap-2">
@@ -90,7 +93,7 @@ include __DIR__ . '/../components/nav.php';
 
     <div id="swipeHint" class="hs-swipe-hint <?= empty($jobs) ? 'd-none' : '' ?>">
       <span class="text-danger"><i class="bi bi-arrow-left me-1"></i>Left to Decline</span>
-      <span class="text-muted d-none d-sm-inline">Drag card or arrows</span>
+      <span class="text-muted d-none d-sm-inline">Drag card or arrow keys</span>
       <span class="text-success">Right to Accept<i class="bi bi-arrow-right ms-1"></i></span>
     </div>
 
@@ -129,7 +132,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function openDetails(j) {
     document.getElementById('jobDetailBody').innerHTML = `
-      <div class="d-flex align-items-center gap-3 mb-3">
+      <div class="d-flex align-items-center gap-3 mb-3 pb-3 border-bottom">
         <img src="${esc(j.logo_url)}" class="hs-logo hs-logo-lg" alt="${esc(j.company_name)}">
         <div>
           <h4 class="fw-bold text-navy mb-0">${esc(j.title)}</h4>
@@ -138,10 +141,10 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
       </div>
       <div class="row g-2 small mb-3">
-        <div class="col-6"><div class="p-2 rounded-3 bg-light"><div class="text-muted">Employment Type</div><div class="fw-bold text-navy">${esc(j.employment_type)}</div></div></div>
-        <div class="col-6"><div class="p-2 rounded-3 bg-light"><div class="text-muted">Job Type</div><div class="fw-bold text-navy">${esc(j.job_type)}</div></div></div>
-        <div class="col-6"><div class="p-2 rounded-3 bg-light"><div class="text-muted">Workplace Type</div><div class="fw-bold text-navy">${esc(j.workplace_type)}</div></div></div>
-        <div class="col-6"><div class="p-2 rounded-3 bg-light"><div class="text-muted">Experience Required</div><div class="fw-bold text-navy">${j.experience_required}+ years</div></div></div>
+        <div class="col-6"><div class="p-2 rounded-3 bg-light border"><div class="text-muted">Employment Type</div><div class="fw-bold text-navy">${esc(j.employment_type)}</div></div></div>
+        <div class="col-6"><div class="p-2 rounded-3 bg-light border"><div class="text-muted">Job Type</div><div class="fw-bold text-navy">${esc(j.job_type)}</div></div></div>
+        <div class="col-6"><div class="p-2 rounded-3 bg-light border"><div class="text-muted">Workplace Type</div><div class="fw-bold text-navy">${esc(j.workplace_type)}</div></div></div>
+        <div class="col-6"><div class="p-2 rounded-3 bg-light border"><div class="text-muted">Experience Required</div><div class="fw-bold text-navy">${j.experience_required}+ years</div></div></div>
       </div>
       <div class="mb-3"><div class="fw-bold small text-navy mb-1">Location</div><div class="small text-secondary"><i class="bi bi-geo-alt-fill text-orange me-1"></i>${esc(j.address)}</div></div>
       <div><div class="fw-bold small text-navy mb-1">Description</div><p class="small text-secondary mb-0">${esc(j.description)}</p></div>
@@ -173,10 +176,10 @@ document.addEventListener('DOMContentLoaded', () => {
           <span class="hs-swipe-chip"><i class="bi bi-award"></i> ${j.experience_required}+ yrs exp</span>
           <span class="hs-swipe-chip salary"><i class="bi bi-cash-stack"></i> ${esc(j.salary_fmt)}</span>
         </div>
-        <div class="small mb-2"><i class="bi bi-building text-orange me-2"></i>${esc(j.industry_name)} &bull; ${esc(j.job_type)}</div>
-        <div class="small mb-3"><i class="bi bi-geo-alt-fill text-navy me-2"></i>${esc(j.address)}</div>
+        <div class="small mb-2 text-secondary"><i class="bi bi-building text-orange me-2"></i>${esc(j.industry_name)} &bull; ${esc(j.job_type)}</div>
+        <div class="small mb-3 text-secondary"><i class="bi bi-geo-alt-fill text-navy me-2"></i>${esc(j.address)}</div>
         <p class="small text-secondary mb-3" style="display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">${esc(j.description)}</p>
-        <div class="text-center">
+        <div class="pt-2 border-top text-center">
           <button type="button" class="btn btn-sm btn-soft-navy rounded-pill px-3 btn-card-details">
             <i class="bi bi-info-circle me-1"></i> Full Job Details
           </button>
